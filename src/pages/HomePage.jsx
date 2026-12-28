@@ -1,10 +1,27 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from '../router'
-import { testimonials } from '../data/siteData'
 import { posts } from '../data/posts'
-import { HomeHeroScene, PortraitArt, SceneArt } from '../components/Artwork'
+import { HomeHeroScene, SceneArt } from '../components/Artwork'
 import Icon from '../components/Icon'
 import '../home-reference.css'
+
+const approachHighlights = [
+  {
+    icon: 'shield',
+    title: 'Rigorous Pre-Screening',
+    text: 'Every candidate undergoes a thorough academic, skills, financial, and credibility audit before an application or employer referral is submitted—protecting both the candidate and our partner institutions.',
+  },
+  {
+    icon: 'target',
+    title: 'Transparent Guidance',
+    text: 'We provide clear, realistic breakdowns of tuition structures, training outcomes, regulatory exemptions, employment compliance rules, and international timelines with zero hidden surprises.',
+  },
+  {
+    icon: 'route',
+    title: 'End-to-End Accountability',
+    text: 'From programme selection and document verification through to career readiness and pre-departure preparation, we support our candidates at every stage.',
+  },
+]
 
 export default function HomePage() {
   const featuredPosts = posts.slice(0, 3)
@@ -83,8 +100,8 @@ export default function HomePage() {
             <div className='home-ref-hero-stage'>
               <div className='home-ref-hero-copy-layer' ref={heroCopyLayerRef}>
                 <header className='home-ref-hero-copy'>
-                  <h1>Lorem ipsum dolor sit, amet consectetur adipiscing elit sed do.</h1>
-                  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla.</p>
+                  <h1>Bridging talent with global academic, training & career excellence.</h1>
+                  <p>Deneo Liontari Consult Ltd connects ambitious students, graduates, legal practitioners, and working professionals with accredited universities, structured training programmes, and global career opportunities across the UK, US, Canada, China, and key international markets.</p>
                   <div className='home-ref-hero-actions'>
                     <Link to='/book-consultation' className='home-ref-button home-ref-button--primary'>
                       Get Started <Icon name='arrow-up-right' size={16} />
@@ -102,8 +119,8 @@ export default function HomePage() {
           </div>
 
           <div className='home-ref-quote' data-reveal data-home-motion='quote'>
-            <blockquote>&quot;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.&quot;</blockquote>
-            <cite>- Lorem Ipsum</cite>
+            <blockquote>&quot;To be West Africa’s most trusted gateway for global academic access, continuous professional development, dual qualification, and ethical international employment mobility across the world’s leading education and economic hubs.&quot;</blockquote>
+            <cite>- Our Vision</cite>
           </div>
         </div>
       </section>
@@ -130,19 +147,13 @@ export default function HomePage() {
             </div>
 
             <div className='home-ref-story-copy' data-reveal data-home-motion='up' style={{ '--reveal-delay': '180ms' }}>
-              <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.</span>
+              <span>Bridging Talent with Global Academic, Training & Career Excellence</span>
               <p>
-                Vestibulum id ligula porta felis euismod semper. Maecenas faucibus mollis interdum. Aenean lacinia bibendum nulla sed consectetur.<br />
-                Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla.<br />
-                Praesent commodo cursus magna, vel scelerisque nisl consectetur et. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.<br />
-                Integer posuere erat a ante venenatis dapibus posuere velit aliquet.<br />
-                Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh.<br />
-                Nullam quis risus eget urna mollis ornare vel eu leo.<br />
-                Etiam porta sem malesuada magna mollis euismod.<br />
-                Maecenas sed diam eget risus varius blandit sit amet non magna.<br />
-                Curabitur blandit tempus porttitor. Aenean eu leo quam pellentesque ornare sem lacinia.<br />
+                Established in 2019, we have spent over seven years connecting ambitious students, graduates, legal practitioners, and working professionals with accredited universities, structured training programmes, and global career opportunities.<br />
+                Operating at the intersection of international higher education advisory, continuous professional development, global employability, and cross-border regulatory compliance, we simplify complex academic and career transitions.<br />
+                Our six integrated pillars span UK, US, Canada, and China admissions, professional and dual-qualification pathways, executive and CPD training, global internships and apprenticeships, international employment placements, and multi-jurisdiction visa and institutional advisory.<br />
                 <br />
-                <b>Lorem ipsum dolor sit amet.</b>
+                <b>Our mission: To empower students, graduates, and professionals with transparent, compliance-driven advisory, tailored institutional and workplace pathways across the UK, US, Canada, China, and beyond, and end-to-end mentorship that unlock borderless career opportunities.</b>
               </p>
               <Link to='/about' className='home-ref-text-button'>
                 Read More <Icon name='arrow-up-right' size={16} />
@@ -155,15 +166,15 @@ export default function HomePage() {
       <section className='home-ref-testimonials' data-reveal data-home-motion='left-wide'>
         <div className='home-ref-testimonials-inner'>
           <div className='home-ref-testimonials-heading' data-reveal data-home-motion='down'>
-            <span className='home-ref-section-title'>Dolor Sit Amet</span>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.</p>
+            <span className='home-ref-section-title'>How We Do It</span>
+            <p>A quality-over-quantity, compliance-first methodology tailored to the strict vetting standards of universities, training boards, and employers in the UK, North America, Asia, and beyond.</p>
           </div>
 
-          <div className='home-ref-testimonial-grid'>
-            {testimonials.map((testimonial, index) => (
+          <div className='home-ref-testimonial-grid home-ref-approach-grid'>
+            {approachHighlights.map((highlight, index) => (
               <article
                 className='home-ref-testimonial-card'
-                key={testimonial.name}
+                key={highlight.title}
                 data-reveal
                 data-home-motion='up'
                 style={{ '--reveal-delay': `${index * 200}ms` }}
@@ -173,26 +184,21 @@ export default function HomePage() {
                 <span className='home-ref-testimonial-quote'><Icon name='quote' size={30} /></span>
                 <div className='home-ref-testimonial-person'>
                   <div className='home-ref-testimonial-avatar'>
-                    <PortraitArt variant={testimonial.variant} name={testimonial.name} />
+                    <Icon name={highlight.icon} size={25} />
                   </div>
                   <div>
-                    <h4>{testimonial.name}</h4>
-                    <p>{testimonial.role}</p>
+                    <h4>{highlight.title}</h4>
+                    <p>Compliance-first methodology</p>
                   </div>
                 </div>
-                <p className='home-ref-testimonial-review'>{testimonial.quote}</p>
-                <div className='home-ref-testimonial-stars' aria-label={index === 1 ? '4.5 out of 5 stars' : '5 out of 5 stars'}>
-                  {[0, 1, 2, 3, 4].map((star) => (
-                    <Icon key={star} name='star' size={16} className={index === 1 && star === 4 ? 'is-half' : ''} />
-                  ))}
-                </div>
+                <p className='home-ref-testimonial-review'>{highlight.text}</p>
               </article>
             ))}
           </div>
 
           <div className='home-ref-cta' data-reveal data-home-motion='up' style={{ '--reveal-delay': '600ms' }}>
-            <span className='home-ref-section-title'>Lorem ipsum dolor sit amet?</span>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus.</p>
+            <span className='home-ref-section-title'>Ready to take the next step?</span>
+            <p>Start with a conversation about your academic, training, or global career goals.</p>
             <Link to='/book-consultation' className='home-ref-button home-ref-button--primary home-ref-button--compact'>Work With Us</Link>
           </div>
         </div>
@@ -201,12 +207,12 @@ export default function HomePage() {
       <section className='home-ref-blog' data-reveal data-home-motion='right-wide'>
         <div className='home-ref-blog-inner'>
           <span className='home-ref-blog-dot' data-reveal data-home-motion='scale' />
-          <p className='home-ref-blog-kicker' data-reveal data-home-motion='up' style={{ '--reveal-delay': '200ms' }}>Lorem ipsum dolor</p>
+          <p className='home-ref-blog-kicker' data-reveal data-home-motion='up' style={{ '--reveal-delay': '200ms' }}>Global Pathways Journal</p>
           <div className='home-ref-blog-title home-ref-blog-title--main' data-reveal data-home-motion='down' style={{ '--reveal-delay': '400ms' }}>
-            <span className='home-ref-section-title'>Lorem Ipsum <em>Dolor Sit</em></span>
+            <span className='home-ref-section-title'>Global <em>Opportunities</em></span>
           </div>
           <div className='home-ref-blog-title home-ref-blog-title--last' data-reveal data-home-motion='down' style={{ '--reveal-delay': '600ms' }}>
-            <span className='home-ref-section-title'>Consectetur <em>Adipiscing</em></span>
+            <span className='home-ref-section-title'>Admissions & <em>Career Insights</em></span>
           </div>
 
           <div className='home-ref-blog-grid'>

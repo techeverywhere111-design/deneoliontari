@@ -750,6 +750,14 @@ body.menu-open .home-ref-header {
   margin-inline: auto;
 }
 
+.home-ref-approach-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.home-ref-approach-grid .home-ref-testimonial-card {
+  min-height: 340px;
+}
+
 .home-ref-testimonial-card {
   position: relative;
   min-height: 394px;
@@ -813,14 +821,17 @@ body.menu-open .home-ref-header {
 
 .home-ref-testimonial-avatar {
   position: relative;
+  display: grid;
   width: 56px;
   height: 56px;
   overflow: hidden;
   border: 2px solid rgba(255, 255, 255, 0.25);
   border-radius: 50%;
-  background: rgba(229, 231, 235, 0.3);
+  background: rgba(96, 165, 250, 0.24);
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.25);
+  color: #ffffff;
   flex: 0 0 56px;
+  place-items: center;
 }
 
 .home-ref-testimonial-person > div:last-child {
@@ -1167,6 +1178,10 @@ body.menu-open .home-ref-header {
   margin-left: auto;
 }
 
+.home-ref-newsletter-form {
+  width: 100%;
+}
+
 .home-ref-newsletter {
   display: flex;
   width: 100%;
@@ -1220,6 +1235,31 @@ body.menu-open .home-ref-header {
   font-weight: 600;
 }
 
+.home-ref-newsletter-consent {
+  display: flex;
+  margin-top: 12px;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.home-ref-newsletter-consent label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: rgba(209, 213, 219, 0.76);
+  font-size: 11px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.home-ref-newsletter-consent input {
+  width: 16px;
+  height: 16px;
+  margin: 1px 0 0;
+  accent-color: var(--home-secondary-bright);
+  flex: 0 0 auto;
+}
+
 .home-ref-footer-bottom {
   display: flex;
   align-items: center;
@@ -1231,12 +1271,23 @@ body.menu-open .home-ref-header {
   font-size: 12px;
 }
 
-.home-ref-footer-bottom a {
+.home-ref-footer-bottom a,
+.home-ref-footer-link-button {
   transition: color 0.2s ease;
 }
 
-.home-ref-footer-bottom a:hover {
+.home-ref-footer-bottom a:hover,
+.home-ref-footer-link-button:hover {
   color: #ffffff;
+}
+
+.home-ref-footer-link-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
 
 .home-ref-footer-bottom i {
@@ -1248,6 +1299,10 @@ body.menu-open .home-ref-header {
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
+  .home-ref-approach-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .home-ref-header-inner {
     padding-inline: 24px;
   }

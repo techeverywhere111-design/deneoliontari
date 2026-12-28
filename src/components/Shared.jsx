@@ -69,7 +69,7 @@ export function PageHero({ eyebrow, title, intro, crumbs = [], tone = 'navy' }) 
 export function CtaBand({
   eyebrow = 'Start the conversation',
   title = 'Ready to transform your future?',
-  text = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.',
+  text = 'To empower students, graduates, and professionals with transparent, compliance-driven advisory, tailored institutional and workplace pathways across the UK, US, Canada, China, and beyond, and end-to-end mentorship that unlock borderless career opportunities.',
   primaryLabel = 'Work With Us',
   primaryTo = '/book-consultation',
   secondaryLabel,
@@ -100,13 +100,13 @@ export function CtaBand({
 export function TrustStrip() {
   return (
     <div className='trust-strip' data-reveal>
-      <div><strong>15+</strong><span>Lorem ipsum partners</span></div>
+      <div><strong>2019</strong><span>Established</span></div>
       <span className='trust-divider' />
-      <div><strong>2.4k</strong><span>Consectetur placements</span></div>
+      <div><strong>7+</strong><span>Years of global pathways</span></div>
       <span className='trust-divider' />
-      <div><strong>98%</strong><span>Adipiscing satisfaction</span></div>
+      <div><strong>6</strong><span>Integrated service pillars</span></div>
       <span className='trust-divider' />
-      <div><strong>24/7</strong><span>Lorem ipsum support</span></div>
+      <div><strong>4</strong><span>Core destination markets</span></div>
     </div>
   )
 }

@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link } from '../router'
 import { useRouter } from '../router-utils'
-import { footerServiceLinks, navItems } from '../data/content'
+import { consentCopy, footerServiceLinks, navItems } from '../data/content'
 import { services } from '../data/siteData'
 import { BrandLogo, BrandMark } from './BrandLogo'
 import { HomeFooter, HomeHeader } from './HomeChrome'
+import CookieConsent from './CookieConsent'
 import Icon from './Icon'
 
-function Header() {
+export function Header() {
   const { pathname } = useRouter()
   const [menuOpen, setMenuOpen] = useState(false)
   const [focusOpen, setFocusOpen] = useState(false)
@@ -106,7 +107,7 @@ function Header() {
   )
 }
 
-function Footer() {
+export function Footer() {
   const [subscribed, setSubscribed] = useState(false)
 
   const handleSubscribe = (event) => {
@@ -175,16 +176,21 @@ function Footer() {
               <input id='footer-email' type='email' placeholder='Enter your email' required />
               <button type='submit' aria-label='Subscribe'><Icon name='send' size={18} /></button>
             </div>
-            {subscribed && <span className='newsletter-success'><Icon name='check-circle' size={15} /> Lorem ipsum dolor sit amet.</span>}
+            <div className='footer-newsletter-consent'>
+              <label><input name='privacyConsent' type='checkbox' required /><span>{consentCopy.required}</span></label>
+              <label><input name='updatesConsent' type='checkbox' /><span>{consentCopy.optional}</span></label>
+            </div>
+            {subscribed && <span className='newsletter-success'><Icon name='check-circle' size={15} /> Thank you for subscribing.</span>}
           </form>
           <small>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</small>
         </div>
       </div>
 
       <div className='container footer-bottom'>
-        <span>© 2026 Deneo Liontari Consult (DLC) Ltd. Lorem ipsum dolor sit amet.</span>
+        <span>© 2026 Deneo Liontari Consult Ltd. All rights reserved.</span>
         <div>
           <Link to='/privacy-policy'>Privacy Policy</Link>
+          <Link to='/cookie-policy'>Cookie Policy</Link>
           <Link to='/terms-n-conditions'>Terms &amp; Conditions</Link>
         </div>
       </div>
@@ -232,6 +238,7 @@ export default function Layout({ children }) {
       {<HomeFooter />}
       {/* {!isHome && <FloatingChat />} */}
       {<FloatingChat />}
+      <CookieConsent />
     </div>
   )
 }

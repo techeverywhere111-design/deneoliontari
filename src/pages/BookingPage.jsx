@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { services } from '../data/siteData'
+import { consentCopy } from '../data/content'
 import { SceneArt } from '../components/Artwork'
 import Icon from '../components/Icon'
 import { PageHero } from '../components/Shared'
@@ -61,7 +62,10 @@ export default function BookingPage({ mode = 'booking' }) {
                   </div>
                 )}
                 <div className='form-field'><label htmlFor='booking-message'>How can we help? <em>*</em></label><textarea id='booking-message' name='message' rows='6' placeholder='Lorem ipsum dolor sit amet, consectetur adipiscing elit...' required /></div>
-                <div className='form-consent'><input id='booking-consent' name='consent' type='checkbox' required /><label htmlFor='booking-consent'>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.</label></div>
+                <div className='form-consent-group'>
+                  <div className='form-consent'><input id='booking-privacy-consent' name='privacyConsent' type='checkbox' required /><label htmlFor='booking-privacy-consent'>{consentCopy.required}</label></div>
+                  <div className='form-consent'><input id='booking-updates-consent' name='updatesConsent' type='checkbox' /><label htmlFor='booking-updates-consent'>{consentCopy.optional}</label></div>
+                </div>
                 <button type='submit' className='btn btn-primary btn-lg btn-submit'>{isContact ? 'Send Message' : 'Request Consultation'} <Icon name='send' size={18} /></button>
               </form>
             </div>

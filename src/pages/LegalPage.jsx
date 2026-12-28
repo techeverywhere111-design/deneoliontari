@@ -5,6 +5,11 @@ import { PageHero } from '../components/Shared'
 export default function LegalPage({ page }) {
   const content = legalPages[page]
   if (!content) return null
+  const help = content.help || {
+    title: 'Contact our team',
+    text: 'Questions about this page?',
+    email: 'hello@dlc.example',
+  }
 
   return (
     <>
@@ -21,10 +26,13 @@ export default function LegalPage({ page }) {
             <nav aria-label='On this page'>
               {content.sections.map((section, index) => <a key={section.id} href={`#${section.id}`}><em>0{index + 1}</em>{section.title}</a>)}
             </nav>
-            <div className='legal-help'><Icon name='headset' size={22} /><div><strong>Lorem ipsum?</strong><p>Consectetur adipiscing elit.</p><a href='mailto:hello@dlc.example'>hello@dlc.example</a></div></div>
+            <div className='legal-help'><Icon name='headset' size={22} /><div><strong>{help.title}</strong><p>{help.text}</p><a href={`mailto:${help.email}`}>{help.email}</a></div></div>
           </aside>
           <div className='legal-document' data-reveal>
-            <div className='legal-updated'><span><Icon name='calendar' size={16} /></span>{content.updated}</div>
+            <div className='legal-dates'>
+              {content.effective && <span className='legal-updated'><Icon name='calendar' size={16} />{content.effective}</span>}
+              <span className='legal-updated'><Icon name='calendar' size={16} />{content.updated}</span>
+            </div>
             {content.sections.map((section, index) => (
               <section key={section.id} id={section.id}>
                 <span className='legal-section-number'>0{index + 1}</span>
@@ -35,8 +43,8 @@ export default function LegalPage({ page }) {
             ))}
             <div className='legal-contact-box'>
               <span><Icon name='mail' size={23} /></span>
-              <div><h3>Lorem ipsum dolor sit amet?</h3><p>Consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus.</p></div>
-              <a href='mailto:hello@dlc.example' className='btn btn-primary'>Contact Us <Icon name='arrow-up-right' size={16} /></a>
+              <div><h3>Questions about this {content.title.toLowerCase()}?</h3><p>Contact our {help.title.toLowerCase()} for assistance.</p></div>
+              <a href={`mailto:${help.email}`} className='btn btn-primary'>Contact Us <Icon name='arrow-up-right' size={16} /></a>
             </div>
           </div>
         </div>

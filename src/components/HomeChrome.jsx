@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from '../router'
-import { footerServiceLinks } from '../data/content'
+import { consentCopy, footerServiceLinks } from '../data/content'
 import { BrandMark } from './BrandLogo'
 import Icon from './Icon'
 import { useRouter } from '../router-utils'
@@ -19,7 +19,7 @@ function HomeBrand() {
       <BrandMark />
       <span className='home-ref-brand-copy'>
         <span>Deneo Liontari Consult</span>
-        <small>(DLC) Ltd</small>
+        <small>Ltd</small>
       </span>
     </Link>
   )
@@ -157,20 +157,30 @@ export function HomeFooter() {
         </div>
 
         <div className='home-ref-newsletter-wrap'>
-          <form className='home-ref-newsletter' onSubmit={handleSubscribe}>
-            <label className='sr-only' htmlFor='home-ref-email'>Email address</label>
-            <input id='home-ref-email' type='email' placeholder='Enter email to subscribe' required />
-            <button type='submit'>Subscribe</button>
+          <form className='home-ref-newsletter-form' onSubmit={handleSubscribe}>
+            <div className='home-ref-newsletter'>
+              <label className='sr-only' htmlFor='home-ref-email'>Email address</label>
+              <input id='home-ref-email' type='email' placeholder='Enter email to subscribe' required />
+              <button type='submit'>Subscribe</button>
+            </div>
+            <div className='home-ref-newsletter-consent'>
+              <label><input name='privacyConsent' type='checkbox' required /><span>{consentCopy.required}</span></label>
+              <label><input name='updatesConsent' type='checkbox' /><span>{consentCopy.optional}</span></label>
+            </div>
           </form>
-          {subscribed && <span className='home-ref-newsletter-success'><Icon name='check-circle' size={15} /> Lorem ipsum dolor sit amet.</span>}
+          {subscribed && <span className='home-ref-newsletter-success'><Icon name='check-circle' size={15} /> Thank you for subscribing.</span>}
         </div>
 
         <div className='home-ref-footer-bottom'>
           <Link to='/privacy-policy'>Privacy Policy</Link>
           <i />
+          <Link to='/cookie-policy'>Cookie Policy</Link>
+          <i />
           <Link to='/terms-n-conditions'>Terms &amp; Conditions</Link>
           <i />
-          <span>© 2026 Deneo Liontari Consult (DLC) Ltd. Lorem ipsum dolor sit amet.</span>
+          <button type='button' className='home-ref-footer-link-button' onClick={() => window.dispatchEvent(new Event('dlc:open-cookie-preferences'))}>Cookie Settings</button>
+          <i />
+          <span>© 2026 Deneo Liontari Consult Ltd. All rights reserved.</span>
         </div>
       </div>
     </footer>

@@ -23,6 +23,7 @@ const aliases = {
   '/team': '/people',
   '/insights': '/blog',
   '/privacy': '/privacy-policy',
+  '/cookies': '/cookie-policy',
   '/terms': '/terms-n-conditions',
 }
 
@@ -36,6 +37,7 @@ function resolveRoute(rawPath) {
   if (pathname === '/book-consultation') return { name: 'booking', pathname }
   if (pathname === '/contact') return { name: 'contact', pathname }
   if (pathname === '/privacy-policy') return { name: 'legal', pathname, page: 'privacy' }
+  if (pathname === '/cookie-policy') return { name: 'legal', pathname, page: 'cookies' }
   if (pathname === '/terms-n-conditions') return { name: 'legal', pathname, page: 'terms' }
 
   const focusMatch = pathname.match(/^\/focus\/([^/]+)$/)
