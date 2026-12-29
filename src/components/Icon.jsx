@@ -27,6 +27,7 @@ const iconPaths = {
   star: <path d='m12 2.8 2.8 5.8 6.4.9-4.6 4.5 1.1 6.3-5.7-3-5.7 3 1.1-6.3-4.6-4.5 6.4-.9L12 2.8Z' />,
   linkedin: <><path d='M6.5 9.5V19' /><path d='M6.5 6.2v.1' /><path d='M11 19v-5.2a3.2 3.2 0 0 1 6.4 0V19' /><path d='M11 9.5V19' /></>,
   instagram: <><rect x='3' y='3' width='18' height='18' rx='5' /><circle cx='12' cy='12' r='4' /><path d='M17.5 6.5h.01' /></>,
+  tiktok: <><path d='M14.5 4v10.5a4.5 4.5 0 1 1-4.5-4.5' /><path d='M14.5 4c.5 2.8 2.2 4.4 5 4.5' /></>,
   facebook: <path d='M14 8h3V4h-3c-3 0-5 2-5 5v3H6v4h3v8h5v-8h3l1-4h-4V9c0-.6.4-1 1-1Z' />,
   x: <><path d='M4 4 20 20' /><path d='M20 4 4 20' /></>,
   send: <><path d='m22 2-7 20-4-9-9-4 20-7Z' /><path d='M22 2 11 13' /></>,

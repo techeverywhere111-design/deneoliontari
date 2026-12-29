@@ -201,19 +201,25 @@ export function Footer() {
 function FloatingChat() {
   const [open, setOpen] = useState(false)
 
+  useEffect(() => {
+    const showChat = () => setOpen(true)
+    window.addEventListener('dlc:open-chat', showChat)
+    return () => window.removeEventListener('dlc:open-chat', showChat)
+  }, [])
+
   return (
     <div className={`floating-chat ${open ? 'is-open' : ''}`}>
       {open && (
         <div className='chat-panel'>
           <div className='chat-panel-head'>
             <div className='chat-avatar'><BrandMark /></div>
-            <div><strong>DLC Support</strong><span><i /> Lorem ipsum online</span></div>
+            <div><strong>DLC Support</strong><span>Booking &amp; contact options</span></div>
             <button type='button' onClick={() => setOpen(false)} aria-label='Close chat'><Icon name='close' size={18} /></button>
           </div>
           <div className='chat-panel-body'>
-            <div className='chat-bubble'>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quis te adiuvare possum?</div>
-            <Link to='/book-consultation' className='chat-option' onClick={() => setOpen(false)}><Icon name='calendar' size={17} /><span><strong>Book Consultation</strong><small>Lorem ipsum dolor sit amet</small></span><Icon name='chevron-right' size={16} /></Link>
-            <Link to='/contact' className='chat-option' onClick={() => setOpen(false)}><Icon name='message' size={17} /><span><strong>Contact the team</strong><small>Consectetur adipiscing elit</small></span><Icon name='chevron-right' size={16} /></Link>
+            <div className='chat-bubble'>Hello! How would you like to connect with Deneo Liontari Consult?</div>
+            <Link to='/book-consultation' className='chat-option' onClick={() => setOpen(false)}><Icon name='calendar' size={17} /><span><strong>Book a Consultation</strong><small>Choose your goals and preferred time</small></span><Icon name='chevron-right' size={16} /></Link>
+            <Link to='/contact' className='chat-option' onClick={() => setOpen(false)}><Icon name='message' size={17} /><span><strong>Send a Message</strong><small>Contact our advisory team</small></span><Icon name='chevron-right' size={16} /></Link>
           </div>
         </div>
       )}

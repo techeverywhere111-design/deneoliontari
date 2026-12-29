@@ -46,6 +46,13 @@ export const navItems = [
   { label: 'Blog', to: '/blog' },
 ]
 
+export const socialLinks = {
+  instagram: 'https://www.instagram.com/deneoscholars',
+  facebook: '', // Add the confirmed Facebook profile URL for DLC SCHOLARS.
+  tiktok: '', // Add the confirmed TikTok profile URL for DLC SCHOLARS.
+  name: 'DLC SCHOLARS',
+}
+
 export const footerServiceLinks = [
   { label: 'Study Abroad Advisory', to: '/focus/study-abroad-advisory' },
   { label: 'Admissions Support', to: '/focus/admissions-support' },

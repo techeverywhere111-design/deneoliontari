@@ -186,13 +186,13 @@ export function HomeHeroScene() {
             <stop offset='1' stopColor='#73b1fa' />
           </linearGradient>
           <linearGradient id='homeJacket' x1='0' y1='0' x2='1' y2='1'>
-            <stop offset='0' stopColor='#efc651' />
-            <stop offset='0.48' stopColor='#d9a51d' />
-            <stop offset='1' stopColor='#a96f08' />
+            <stop offset='0' stopColor='#4b8ee8' />
+            <stop offset='0.48' stopColor='#1557a6' />
+            <stop offset='1' stopColor='#0a2f68' />
           </linearGradient>
           <linearGradient id='homeJacketShade' x1='0' y1='0' x2='0' y2='1'>
-            <stop offset='0' stopColor='#f1ca59' stopOpacity='0.55' />
-            <stop offset='1' stopColor='#7b4c05' stopOpacity='0.45' />
+            <stop offset='0' stopColor='#8dc0ff' stopOpacity='0.4' />
+            <stop offset='1' stopColor='#051735' stopOpacity='0.5' />
           </linearGradient>
           <linearGradient id='homeShirt' x1='0' y1='0' x2='0' y2='1'>
             <stop offset='0' stopColor='#ffffff' />
@@ -236,7 +236,7 @@ export function HomeHeroScene() {
 
           <path d='M531 427c22 35 50 53 85 53 35 0 64-18 87-53l45 263H492l39-263Z' fill='url(#homeShirt)' />
           <path d='M556 421c17 25 37 39 60 39 24 0 45-14 62-39l-29-20h-64l-29 20Z' fill='#71849c' opacity='0.55' />
-          <path d='M532 429 493 690h38l38-229-37-32Zm171 0 41 261h-39l-41-228 39-33Z' fill='#bb830f' opacity='0.72' />
+          <path d='M532 429 493 690h38l38-229-37-32Zm171 0 41 261h-39l-41-228 39-33Z' fill='#0a2f68' opacity='0.72' />
           <path d='M598 478v212' stroke='#93a7bf' strokeWidth='7' opacity='0.32' />
           <path d='M618 468c-3 9-7 17-7 23 5 5 11 5 16 0-1-8-4-15-9-23Z' fill='#0f2d59' />
 
@@ -257,18 +257,18 @@ export function HomeHeroScene() {
           <path d='M542 251c26-12 69-16 123-12' fill='none' stroke='#ffffff' strokeWidth='7' strokeLinecap='round' opacity='0.2' />
 
           <path d='M401 690c-24-94-17-181 29-258 18-30 45-48 75-47 29 2 45 24 36 53-19 59-51 101-67 155-10 34-15 66-15 97h-58Z' fill='url(#homeJacket)' />
-          <path d='M448 472c17-24 37-35 59-32-7 23-19 42-36 58l-39 25-15 90-42-13c8-49 31-92 73-128Z' fill='#f1ca59' opacity='0.28' />
+          <path d='M448 472c17-24 37-35 59-32-7 23-19 42-36 58l-39 25-15 90-42-13c8-49 31-92 73-128Z' fill='#a8d0ff' opacity='0.24' />
           <path d='M506 426c11-22 28-35 48-35 14 0 22 10 20 25-3 22-20 39-45 50l-34 15c7-20 10-38 11-55Z' fill='url(#homeSkin)' />
           <path d='M531 394c9-19 19-27 32-24 10 2 14 10 11 21l-7 22 17-13c9-7 17-4 17 6 0 9-8 18-20 27l-37 24-24-18 11-45Z' fill='url(#homeSkin)' />
           <path d='M527 428c23-14 42-25 59-43' fill='none' stroke='#4f2e22' strokeWidth='5' strokeLinecap='round' opacity='0.66' />
           <path d='M488 455c25-12 48-27 68-46' fill='none' stroke='#935f3d' strokeWidth='8' strokeLinecap='round' />
-          <path d='M457 484c19-8 37-17 53-29' fill='none' stroke='#f3cf66' strokeWidth='8' strokeLinecap='round' opacity='0.8' />
+          <path d='M457 484c19-8 37-17 53-29' fill='none' stroke='#8dc0ff' strokeWidth='8' strokeLinecap='round' opacity='0.8' />
 
           <path d='M559 386c8 11 19 16 32 16' fill='none' stroke='#9d6a48' strokeWidth='5' strokeLinecap='round' opacity='0.55' />
           <path d='M648 348c13 4 24 10 34 20-16-2-29-6-40-13' fill='none' stroke='#8c5b3f' strokeWidth='6' strokeLinecap='round' />
         </g>
 
-        <circle cx='884' cy='124' r='12' fill='#d9a51d' opacity='0.92' />
+        <circle cx='884' cy='124' r='12' fill='#2d72cb' opacity='0.92' />
         <circle cx='907' cy='160' r='5' fill='#7fb8ff' opacity='0.82' />
         <circle cx='326' cy='164' r='8' fill='#2d72cb' opacity='0.9' />
         <path d='m884 162 6 17 17 6-17 6-6 17-6-17-17-6 17-6 6-17Z' fill='#ffffff' opacity='0.5' />

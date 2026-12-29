@@ -1,27 +1,17 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from '../router'
 import { posts } from '../data/posts'
+import {
+  certificatesLicenses,
+  experienceHighlights,
+  integratedPillars,
+  reachMarkets,
+  studentStories,
+} from '../data/homeContent'
+import { socialLinks } from '../data/content'
 import { HomeHeroScene, SceneArt } from '../components/Artwork'
 import Icon from '../components/Icon'
 import '../home-reference.css'
-
-const approachHighlights = [
-  {
-    icon: 'shield',
-    title: 'Rigorous Pre-Screening',
-    text: 'Every candidate undergoes a thorough academic, skills, financial, and credibility audit before an application or employer referral is submitted—protecting both the candidate and our partner institutions.',
-  },
-  {
-    icon: 'target',
-    title: 'Transparent Guidance',
-    text: 'We provide clear, realistic breakdowns of tuition structures, training outcomes, regulatory exemptions, employment compliance rules, and international timelines with zero hidden surprises.',
-  },
-  {
-    icon: 'route',
-    title: 'End-to-End Accountability',
-    text: 'From programme selection and document verification through to career readiness and pre-departure preparation, we support our candidates at every stage.',
-  },
-]
 
 export default function HomePage() {
   const featuredPosts = posts.slice(0, 3)
@@ -92,6 +82,8 @@ export default function HomePage() {
     }
   }, [heroReady])
 
+  const openChat = () => window.dispatchEvent(new Event('dlc:open-chat'))
+
   return (
     <div className={`home-ref ${heroReady ? 'is-ready' : ''}`}>
       <section className='home-ref-hero' ref={heroRef}>
@@ -100,7 +92,8 @@ export default function HomePage() {
             <div className='home-ref-hero-stage'>
               <div className='home-ref-hero-copy-layer' ref={heroCopyLayerRef}>
                 <header className='home-ref-hero-copy'>
-                  <h1>Bridging talent with global academic, training & career excellence.</h1>
+                  <span className='home-ref-hero-eyebrow'>Established in 2019</span>
+                  <h1>Bridging talent with global academic, training &amp; career excellence.</h1>
                   <p>Deneo Liontari Consult Ltd connects ambitious students, graduates, legal practitioners, and working professionals with accredited universities, structured training programmes, and global career opportunities across the UK, US, Canada, China, and key international markets.</p>
                   <div className='home-ref-hero-actions'>
                     <Link to='/book-consultation' className='home-ref-button home-ref-button--primary'>
@@ -117,18 +110,15 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-
-          <div className='home-ref-quote' data-reveal data-home-motion='quote'>
-            <blockquote>&quot;To be West Africa’s most trusted gateway for global academic access, continuous professional development, dual qualification, and ethical international employment mobility across the world’s leading education and economic hubs.&quot;</blockquote>
-            <cite>- Our Vision</cite>
-          </div>
         </div>
       </section>
 
-      <section className='home-ref-story' data-reveal data-home-motion='up'>
-        <div className='home-ref-story-inner'>
-          <div data-reveal data-home-motion='down'>
-            <span className='home-ref-section-title'>Our Story</span>
+      <section className='home-ref-section home-ref-established' id='established' data-reveal data-home-motion='up'>
+        <div className='home-ref-container'>
+          <div className='home-ref-section-head'>
+            <span className='home-ref-kicker'>Who We Are</span>
+            <h2 className='home-ref-section-title'>Established in 2019</h2>
+            <p>Deneo Liontari Consult Ltd was established in 2019 to make international education, professional development, and global career pathways clearer, more structured, and compliant.</p>
           </div>
 
           <div className='home-ref-story-grid'>
@@ -138,81 +128,208 @@ export default function HomePage() {
                   <SceneArt variant='advising' tone='blue' />
                 </div>
                 <div className='home-ref-story-tile' data-reveal data-home-motion='right'>
-                  <SceneArt variant='world' tone='gold' />
+                  <SceneArt variant='world' tone='sky' />
                 </div>
               </div>
               <div className='home-ref-story-tile home-ref-story-tile--wide' data-reveal data-home-motion='up'>
-                <SceneArt variant='campus' tone='navy' />
+                <SceneArt variant='campus' tone='blue' />
               </div>
             </div>
 
             <div className='home-ref-story-copy' data-reveal data-home-motion='up' style={{ '--reveal-delay': '180ms' }}>
-              <span>Bridging Talent with Global Academic, Training & Career Excellence</span>
+              <span>Bridging Talent with Global Academic, Training &amp; Career Excellence</span>
               <p>
-                Established in 2019, we have spent over seven years connecting ambitious students, graduates, legal practitioners, and working professionals with accredited universities, structured training programmes, and global career opportunities.<br />
+                Since 2019, we have connected students, graduates, legal practitioners, and working professionals with accredited universities, structured training programmes, and global career opportunities.<br />
                 Operating at the intersection of international higher education advisory, continuous professional development, global employability, and cross-border regulatory compliance, we simplify complex academic and career transitions.<br />
-                Our six integrated pillars span UK, US, Canada, and China admissions, professional and dual-qualification pathways, executive and CPD training, global internships and apprenticeships, international employment placements, and multi-jurisdiction visa and institutional advisory.<br />
-                <br />
-                <b>Our mission: To empower students, graduates, and professionals with transparent, compliance-driven advisory, tailored institutional and workplace pathways across the UK, US, Canada, China, and beyond, and end-to-end mentorship that unlock borderless career opportunities.</b>
+                Our work brings together six integrated pillars, spanning admissions, professional qualifications, training, internships, employment mobility, and multi-jurisdiction advisory.
               </p>
+              <ul className='home-ref-check-list'>
+                <li><Icon name='check-circle' size={19} /> Quality-over-quantity advisory</li>
+                <li><Icon name='check-circle' size={19} /> Compliance-first candidate screening</li>
+                <li><Icon name='check-circle' size={19} /> Tailored end-to-end mentorship</li>
+              </ul>
               <Link to='/about' className='home-ref-text-button'>
-                Read More <Icon name='arrow-up-right' size={16} />
+                About Us <Icon name='arrow-up-right' size={16} />
               </Link>
             </div>
           </div>
+
+          <div className='home-ref-facts' data-reveal data-home-motion='up'>
+            <div><strong>2019</strong><span>Year established</span></div>
+            <div><strong>7+</strong><span>Years of pathways</span></div>
+            <div><strong>4</strong><span>Core destination markets</span></div>
+            <div><strong>6</strong><span>Integrated pillars</span></div>
+          </div>
         </div>
       </section>
 
-      <section className='home-ref-testimonials' data-reveal data-home-motion='left-wide'>
-        <div className='home-ref-testimonials-inner'>
-          <div className='home-ref-testimonials-heading' data-reveal data-home-motion='down'>
-            <span className='home-ref-section-title'>How We Do It</span>
-            <p>A quality-over-quantity, compliance-first methodology tailored to the strict vetting standards of universities, training boards, and employers in the UK, North America, Asia, and beyond.</p>
+      <section className='home-ref-section home-ref-band' id='reach' data-reveal data-home-motion='up'>
+        <div className='home-ref-container'>
+          <div className='home-ref-section-head'>
+            <span className='home-ref-kicker'>Where We Work</span>
+            <h2 className='home-ref-section-title'>Our Reach</h2>
+            <p>Our core destination markets are the United Kingdom, United States, Canada, and China, supported by international employer, recruitment, and institutional networks in other global hubs.</p>
           </div>
-
-          <div className='home-ref-testimonial-grid home-ref-approach-grid'>
-            {approachHighlights.map((highlight, index) => (
-              <article
-                className='home-ref-testimonial-card'
-                key={highlight.title}
-                data-reveal
-                data-home-motion='up'
-                style={{ '--reveal-delay': `${index * 200}ms` }}
-              >
-                <span className='home-ref-card-dot home-ref-card-dot--top' />
-                <span className='home-ref-card-dot home-ref-card-dot--bottom' />
-                <span className='home-ref-testimonial-quote'><Icon name='quote' size={30} /></span>
-                <div className='home-ref-testimonial-person'>
-                  <div className='home-ref-testimonial-avatar'>
-                    <Icon name={highlight.icon} size={25} />
-                  </div>
-                  <div>
-                    <h4>{highlight.title}</h4>
-                    <p>Compliance-first methodology</p>
-                  </div>
-                </div>
-                <p className='home-ref-testimonial-review'>{highlight.text}</p>
+          <div className='home-ref-reach-grid'>
+            {reachMarkets.map((market, index) => (
+              <article className='home-ref-reach-card' key={market.code} data-reveal data-home-motion='up' style={{ '--reveal-delay': `${index * 100}ms` }}>
+                <span className='home-ref-country-code'>{market.code}</span>
+                <h3>{market.name}</h3>
+                <p>{market.text}</p>
               </article>
             ))}
           </div>
-
-          <div className='home-ref-cta' data-reveal data-home-motion='up' style={{ '--reveal-delay': '600ms' }}>
-            <span className='home-ref-section-title'>Ready to take the next step?</span>
-            <p>Start with a conversation about your academic, training, or global career goals.</p>
-            <Link to='/book-consultation' className='home-ref-button home-ref-button--primary home-ref-button--compact'>Work With Us</Link>
+          <div className='home-ref-reach-note' data-reveal data-home-motion='up'>
+            <span><Icon name='globe' size={26} /></span>
+            <p><strong>Beyond our four core markets</strong> — We also support multi-jurisdiction advisory, international internships, professional pathways, and ethical cross-border employment opportunities across leading education and economic hubs worldwide.</p>
           </div>
         </div>
       </section>
 
-      <section className='home-ref-blog' data-reveal data-home-motion='right-wide'>
-        <div className='home-ref-blog-inner'>
-          <span className='home-ref-blog-dot' data-reveal data-home-motion='scale' />
-          <p className='home-ref-blog-kicker' data-reveal data-home-motion='up' style={{ '--reveal-delay': '200ms' }}>Global Pathways Journal</p>
-          <div className='home-ref-blog-title home-ref-blog-title--main' data-reveal data-home-motion='down' style={{ '--reveal-delay': '400ms' }}>
-            <span className='home-ref-section-title'>Global <em>Opportunities</em></span>
+      <section className='home-ref-section home-ref-pillars' id='pillars' data-reveal data-home-motion='up'>
+        <div className='home-ref-container'>
+          <div className='home-ref-section-head'>
+            <span className='home-ref-kicker'>What We Do</span>
+            <h2 className='home-ref-section-title'>Six Integrated Pillars</h2>
+            <p>Specialised insight into academic standards, employer expectations, and immigration frameworks across multiple jurisdictions.</p>
           </div>
-          <div className='home-ref-blog-title home-ref-blog-title--last' data-reveal data-home-motion='down' style={{ '--reveal-delay': '600ms' }}>
-            <span className='home-ref-section-title'>Admissions & <em>Career Insights</em></span>
+          <div className='home-ref-pillars-grid'>
+            {integratedPillars.map((pillar, index) => (
+              <article className='home-ref-pillar-card' key={pillar.title} data-reveal data-home-motion='up' style={{ '--reveal-delay': `${index * 80}ms` }}>
+                <div className='home-ref-pillar-top'>
+                  <span className='home-ref-card-icon'><Icon name={pillar.icon} size={27} /></span>
+                  <span className='home-ref-card-number'>{String(index + 1).padStart(2, '0')}</span>
+                </div>
+                <h3>{pillar.title}</h3>
+                <p>{pillar.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className='home-ref-section home-ref-band' id='client-experience' data-reveal data-home-motion='up'>
+        <div className='home-ref-container'>
+          <div className='home-ref-section-head'>
+            <span className='home-ref-kicker'>How We Work With You</span>
+            <h2 className='home-ref-section-title'>Our Client Experience</h2>
+            <p>A quality-over-quantity, compliance-first experience tailored to the strict vetting standards of universities, training boards, and employers.</p>
+          </div>
+          <div className='home-ref-experience-grid'>
+            {experienceHighlights.map((highlight, index) => (
+              <article className='home-ref-experience-card' key={highlight.title} data-reveal data-home-motion='up' style={{ '--reveal-delay': `${index * 120}ms` }}>
+                <span className='home-ref-card-icon'><Icon name={highlight.icon} size={27} /></span>
+                <h3>{highlight.title}</h3>
+                <p>{highlight.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className='home-ref-section home-ref-booking-chat' id='booking-chat' data-reveal data-home-motion='up'>
+        <div className='home-ref-container'>
+          <div className='home-ref-section-head'>
+            <span className='home-ref-kicker'>Let&apos;s Talk</span>
+            <h2 className='home-ref-section-title'>Our Booking &amp; Chat</h2>
+            <p>Choose a structured consultation or start with a quick conversation about your academic, training, or global career goals.</p>
+          </div>
+          <div className='home-ref-booking-grid'>
+            <article className='home-ref-booking-card' data-reveal data-home-motion='left'>
+              <span className='home-ref-card-icon'><Icon name='calendar' size={28} /></span>
+              <span className='home-ref-mini-label'>Book a Consultation</span>
+              <h3>Plan your next step with a dedicated adviser.</h3>
+              <p>Select a practice focus, consultation format, preferred date, and time, and tell us what you would like to achieve.</p>
+              <ul className='home-ref-check-list'>
+                <li><Icon name='check-circle' size={18} /> Virtual, phone, or in-person options</li>
+                <li><Icon name='check-circle' size={18} /> Clear, tailored pathway guidance</li>
+              </ul>
+              <Link to='/book-consultation' className='home-ref-button home-ref-button--primary'>Book Now <Icon name='arrow-up-right' size={16} /></Link>
+            </article>
+
+            <article className='home-ref-booking-card' data-reveal data-home-motion='right'>
+              <span className='home-ref-card-icon'><Icon name='message' size={28} /></span>
+              <span className='home-ref-mini-label'>Quick Chat &amp; Social</span>
+              <h3>Start with a simple conversation.</h3>
+              <p>Open our quick-help panel for booking and contact shortcuts, or message DLC Scholars directly on Instagram.</p>
+              <div className='home-ref-booking-actions'>
+                <button type='button' className='home-ref-button home-ref-button--primary' onClick={openChat}>
+                  Open Chat <Icon name='message' size={16} />
+                </button>
+                <a href={socialLinks.instagram} target='_blank' rel='noreferrer' className='home-ref-button home-ref-button--outline'>
+                  Instagram <Icon name='arrow-up-right' size={16} />
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className='home-ref-section home-ref-band' id='student-stories' data-reveal data-home-motion='up'>
+        <div className='home-ref-container'>
+          <div className='home-ref-section-head'>
+            <span className='home-ref-kicker'>Student Journeys</span>
+            <h2 className='home-ref-section-title'>Student Stories &amp; Testimonials</h2>
+            <p>Real student experiences, paired with their approved photographs and words.</p>
+          </div>
+          <div className='home-ref-stories-grid'>
+            {studentStories.map((story, index) => (
+              <article className='home-ref-student-card' key={`student-${index + 1}`} data-reveal data-home-motion='up' style={{ '--reveal-delay': `${index * 100}ms` }}>
+                <div className='home-ref-student-photo'>
+                  {story.image ? (
+                    <img src={story.image} alt={story.name || `DLC student ${index + 1}`} />
+                  ) : (
+                    <div className='home-ref-photo-placeholder'><span><Icon name='user' size={32} /></span><small>Student photo</small></div>
+                  )}
+                </div>
+                <div className='home-ref-student-body'>
+                  <span className='home-ref-quote-mark'><Icon name='quote' size={26} /></span>
+                  {story.quote ? <blockquote>&ldquo;{story.quote}&rdquo;</blockquote> : <p className='home-ref-pending-copy'>Approved student testimonial will be placed here.</p>}
+                  <h3>{story.name || `Student Story ${String(index + 1).padStart(2, '0')}`}</h3>
+                  <p className='home-ref-student-pathway'>{story.pathway || 'Programme / destination details'}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className='home-ref-section home-ref-certificates' id='certificates' data-reveal data-home-motion='up'>
+        <div className='home-ref-container'>
+          <div className='home-ref-section-head'>
+            <span className='home-ref-kicker'>Corporate &amp; Professional Standing</span>
+            <h2 className='home-ref-section-title'>Certificates &amp; Licences</h2>
+            <p>Official certificates and licences held by Deneo Liontari Consult Ltd, with supporting documents available for viewing.</p>
+          </div>
+          <div className='home-ref-cert-grid'>
+            {certificatesLicenses.map((item, index) => {
+              const documentUrl = item.file || item.image
+              return (
+                <article className={`home-ref-cert-card ${documentUrl ? '' : 'is-placeholder'}`} key={`cert-${index + 1}`} data-reveal data-home-motion='up' style={{ '--reveal-delay': `${index * 80}ms` }}>
+                  <div className='home-ref-cert-preview'>
+                    {item.image ? <img src={item.image} alt={item.title || `Certificate ${index + 1}`} /> : <Icon name='document' size={38} />}
+                    <span>{String(index + 1).padStart(2, '0')}</span>
+                  </div>
+                  <h3>{item.title || `Certificate / Licence ${String(index + 1).padStart(2, '0')}`}</h3>
+                  <p>{item.issuer || 'Official document details to be added.'}</p>
+                  {documentUrl ? (
+                    <a href={documentUrl} target='_blank' rel='noreferrer' className='home-ref-cert-link'>View Document <Icon name='arrow-up-right' size={15} /></a>
+                  ) : (
+                    <span className='home-ref-cert-status'>Document slot ready</span>
+                  )}
+                </article>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className='home-ref-section home-ref-news home-ref-blog' id='latest-news' data-reveal data-home-motion='up'>
+        <div className='home-ref-container home-ref-blog-inner'>
+          <div className='home-ref-section-head'>
+            <span className='home-ref-kicker'>DLC Insights</span>
+            <h2 className='home-ref-section-title'>Latest News &amp; Articles</h2>
+            <p>Updates, guidance, and practical insights on international admissions, professional training, and global careers.</p>
           </div>
 
           <div className='home-ref-blog-grid'>
@@ -222,20 +339,24 @@ export default function HomePage() {
                 key={post.slug}
                 data-reveal
                 data-home-motion='up'
-                style={{ '--reveal-delay': `${index * 200}ms` }}
+                style={{ '--reveal-delay': `${index * 150}ms` }}
               >
                 <Link to={`/blog/${post.slug}`} className='home-ref-blog-visual' aria-label={post.title}>
-                  <SceneArt variant={post.art} tone={post.tone} />
+                  <SceneArt variant={post.art} tone={post.tone === 'gold' ? 'blue' : post.tone} />
                   <span>{post.category}</span>
                 </Link>
                 <div className='home-ref-blog-body'>
-                  <p className='home-ref-blog-category'>{post.category}</p>
+                  <p className='home-ref-blog-meta'>{post.date} &middot; {post.readTime}</p>
                   <h3><Link to={`/blog/${post.slug}`}>{post.title}</Link></h3>
                   <p className='home-ref-blog-excerpt'>{post.excerpt}</p>
-                  <Link to={`/blog/${post.slug}`} className='home-ref-blog-link'>Read More <Icon name='arrow-right' size={17} /></Link>
+                  <Link to={`/blog/${post.slug}`} className='home-ref-blog-link'>Read Article <Icon name='arrow-right' size={17} /></Link>
                 </div>
               </article>
             ))}
+          </div>
+
+          <div className='home-ref-news-more'>
+            <Link to='/blog' className='home-ref-button home-ref-button--outline'>View All News &amp; Articles <Icon name='arrow-right' size={16} /></Link>
           </div>
         </div>
       </section>

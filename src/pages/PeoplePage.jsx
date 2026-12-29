@@ -5,28 +5,28 @@ import Icon from '../components/Icon'
 import { CtaBand, PageHero, SectionHeading } from '../components/Shared'
 
 const peopleValues = [
-  { icon: 'heart', title: 'Lorem ipsum care', text: 'Consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus.' },
-  { icon: 'target', title: 'Dolor sit amet', text: 'Vestibulum id ligula porta felis euismod semper. Maecenas faucibus mollis interdum.' },
-  { icon: 'sparkles', title: 'Consectetur elit', text: 'Aenean lacinia bibendum nulla sed consectetur praesent commodo cursus magna.' },
+  { icon: 'shield', title: 'Integrity & Compliance', text: 'We approach every candidate relationship with transparency, ethical standards, and careful regulatory awareness.' },
+  { icon: 'heart', title: 'Personal Support', text: 'Our staff take time to understand individual goals, circumstances, and timelines before recommending a pathway.' },
+  { icon: 'globe', title: 'Global Perspective', text: 'We combine cross-border academic and labour-market insight with practical, end-to-end guidance.' },
 ]
 
 export default function PeoplePage() {
   return (
     <>
       <PageHero
-        eyebrow='Meet DLC'
+        eyebrow='Our Staff'
         title='People'
-        intro='Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.'
+        intro='Meet the people at Deneo Liontari Consult who guide students, graduates, and professionals toward their academic and career goals.'
         crumbs={[{ label: 'People' }]}
       />
 
       <section className='section people-intro-section'>
         <div className='container people-intro-grid'>
-          <SectionHeading eyebrow='Our Team' title='People Behind the Possibilities' text='Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec ullamcorper nulla non metus auctor fringilla, sed posuere consectetur est at lobortis.' />
+          <SectionHeading eyebrow='Our Staff' title='The People Behind the Possibilities' text='Our advisory team brings together legal, immigration, higher-education, and career-development expertise to support every stage of a candidate’s journey.' />
           <div className='people-intro-note' data-reveal>
             <span><Icon name='quote' size={25} /></span>
-            <p>Vestibulum id ligula porta felis euismod semper. Maecenas faucibus mollis interdum cras mattis consectetur purus sit amet fermentum.</p>
-            <Link to='/book-consultation' className='text-link'>Meet an adviser <Icon name='arrow-right' size={15} /></Link>
+            <p>We believe good guidance starts with listening carefully, explaining clearly, and staying accountable from first conversation to next milestone.</p>
+            <Link to='/book-consultation' className='text-link'>Book with an adviser <Icon name='arrow-right' size={15} /></Link>
           </div>
         </div>
 
@@ -34,18 +34,29 @@ export default function PeoplePage() {
           {team.map((member, index) => (
             <article className='team-card' key={member.slug} data-reveal style={{ '--delay': `${(index % 3) * 80}ms` }}>
               <div className='team-card-visual'>
-                <PortraitArt variant={member.variant} name={member.name} />
+                {member.image ? <img className='team-photo' src={member.image} alt={member.name} /> : <PortraitArt variant={member.variant} name={member.name} />}
                 <span className='team-focus'>{member.focus}</span>
-                <div className='team-socials'>
-                  <a href='#linkedin' aria-label={`${member.name} on LinkedIn`}><Icon name='linkedin' size={17} /></a>
-                  <a href='#x' aria-label={`${member.name} on X`}><Icon name='x' size={15} /></a>
-                  <a href='mailto:hello@dlc.example' aria-label={`Email ${member.name}`}><Icon name='mail' size={17} /></a>
+                <div className='team-socials team-socials--visible'>
+                  <Link to={`/people/${member.slug}`} aria-label={`View ${member.name}'s profile`}><Icon name='arrow-up-right' size={17} /></Link>
                 </div>
               </div>
               <div className='team-card-body'>
-                <span className='team-card-number'>0{index + 1}</span>
+                <span className='team-card-number'>{String(index + 1).padStart(2, '0')}</span>
                 <div><h3><Link to={`/people/${member.slug}`}>{member.name}</Link></h3><p>{member.role}</p></div>
                 <Link to={`/people/${member.slug}`} className='team-card-arrow' aria-label={`View profile for ${member.name}`}><Icon name='arrow-up-right' size={19} /></Link>
+              </div>
+            </article>
+          ))}
+
+          {[1, 2].map((slot, index) => (
+            <article className='team-card team-card--placeholder' key={`staff-slot-${slot}`} data-reveal style={{ '--delay': `${(index + 1) * 80}ms` }}>
+              <div className='team-card-visual team-card-visual--placeholder'>
+                <span><Icon name='user' size={42} /></span>
+                <small>Staff photograph</small>
+              </div>
+              <div className='team-card-body'>
+                <span className='team-card-number'>{String(team.length + index + 1).padStart(2, '0')}</span>
+                <div><h3>Staff Profile</h3><p>Name, role &amp; biography to be added</p></div>
               </div>
             </article>
           ))}

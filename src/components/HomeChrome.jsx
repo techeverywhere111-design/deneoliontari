@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from '../router'
-import { consentCopy, footerServiceLinks } from '../data/content'
+import { consentCopy, footerServiceLinks, socialLinks } from '../data/content'
 import { BrandMark } from './BrandLogo'
 import Icon from './Icon'
 import { useRouter } from '../router-utils'
@@ -12,6 +12,30 @@ const homeNav = [
   { label: 'People', to: '/people' },
   { label: 'Resources', to: '/blog' },
 ]
+
+function SocialLinks() {
+  const items = [
+    { name: 'facebook', label: 'Facebook', url: socialLinks.facebook },
+    { name: 'tiktok', label: 'TikTok', url: socialLinks.tiktok },
+    { name: 'instagram', label: 'Instagram', url: socialLinks.instagram },
+  ]
+
+  return (
+    <div>
+      {items.map((item) => (
+        item.url ? (
+          <a key={item.name} href={item.url} target='_blank' rel='noreferrer' aria-label={`${item.label} — ${socialLinks.name}`} title={`${item.label}: ${socialLinks.name}`}>
+            <Icon name={item.name} size={20} />
+          </a>
+        ) : (
+          <span key={item.name} className='home-ref-social-pending' aria-label={`${item.label} profile link pending`} title={`${item.label}: ${socialLinks.name} — profile URL to be confirmed`}>
+            <Icon name={item.name} size={20} />
+          </span>
+        )
+      ))}
+    </div>
+  )
+}
 
 function HomeBrand() {
   return (
@@ -54,7 +78,7 @@ export function HomeHeader() {
 
   return (
     <>
-      <header className={`home-ref-header ${scrolled ? 'is-scrolled' : ''}`}>
+      <header className={`home-ref-header ${scrolled ? 'is-scrolled' : ''} ${pathname !== '/' ? 'is-inner' : ''}`}>
         <div className='home-ref-header-inner'>
           <HomeBrand />
           <div className='home-ref-nav-wrap'>
@@ -124,14 +148,12 @@ export function HomeFooter() {
       <div className='home-ref-footer-inner'>
         <div className='home-ref-footer-top'>
           <HomeBrand />
-          <div className='home-ref-social'>
-            <span>Join our social media channels</span>
-            <div>
-              <a href='#x' aria-label='X'><Icon name='x' size={20} /></a>
-              <a href='#facebook' aria-label='Facebook'><Icon name='facebook' size={20} /></a>
-              <a href='#linkedin' aria-label='LinkedIn'><Icon name='linkedin' size={22} /></a>
-              <a href='#instagram' aria-label='Instagram'><Icon name='instagram' size={20} /></a>
+          <div className='home-ref-social-block'>
+            <div className='home-ref-social'>
+              <span>Follow DLC SCHOLARS</span>
+              <SocialLinks />
             </div>
+            <small>Facebook, TikTok &amp; Instagram — DLC SCHOLARS</small>
           </div>
         </div>
 
@@ -147,7 +169,9 @@ export function HomeFooter() {
               <Link to='/about'>About</Link>
               <Link to='/focus'>Practice Focus</Link>
               <Link to='/people'>People</Link>
-              <Link to='/blog'>Blog</Link>
+              <Link to='/#pillars'>Six Integrated Pillars</Link>
+              <Link to='/#certificates'>Certificates &amp; Licences</Link>
+              <Link to='/blog'>Latest News &amp; Articles</Link>
               <Link to='/book-consultation'>Book Consultation</Link>
             </div>
             <div className='home-ref-footer-services'>

@@ -29,12 +29,17 @@ export function RouterProvider({ children }) {
 
   const navigate = (to) => {
     const nextPath = normalizePath(to)
-    if (nextPath === pathname && !window.location.hash) {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+    const targetHash = to.includes('#') ? `#${to.split('#')[1]}` : ''
+    const historyUrl = isFilePreview ? `${window.location.pathname}?route=${encodeURIComponent(to)}` : to
+    window.history.pushState({}, '', historyUrl)
+
+    if (nextPath === pathname) {
+      window.setTimeout(() => {
+        if (targetHash) document.querySelector(targetHash)?.scrollIntoView({ behavior: 'smooth' })
+        else window.scrollTo({ top: 0, behavior: 'smooth' })
+      }, 0)
       return
     }
-    const historyUrl = isFilePreview ? `${window.location.pathname}?route=${encodeURIComponent(nextPath)}` : to
-    window.history.pushState({}, '', historyUrl)
     setPathname(nextPath)
   }
 
