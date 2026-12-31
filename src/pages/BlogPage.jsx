@@ -34,10 +34,10 @@ export default function BlogPage() {
   return (
     <>
       <PageHero
-        eyebrow='Ideas & Perspectives'
-        title='Our Insights'
-        intro='Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.'
-        crumbs={[{ label: 'Blog' }]}
+        eyebrow='DLC Resources'
+        title='Resources & Insights'
+        intro='Guides, updates, and practical insights on international admissions, scholarships, professional training, and global careers.'
+        crumbs={[{ label: 'Resources' }]}
       />
 
       <section className='section blog-page-section'>
@@ -55,14 +55,14 @@ export default function BlogPage() {
           </div>
 
           <div className='blog-results-meta' data-reveal>
-            <span>Showing <strong>{pagePosts.length}</strong> of <strong>{filteredPosts.length}</strong> lorem ipsum articles</span>
+            <span>Showing <strong>{pagePosts.length}</strong> of <strong>{filteredPosts.length}</strong> {filteredPosts.length === 1 ? 'article' : 'articles'}</span>
             {isFiltered && <button type='button' onClick={() => { setQuery(''); setCategory('All'); setPage(1) }}>Reset filters <Icon name='close' size={14} /></button>}
           </div>
 
           {pagePosts.length > 0 ? (
             <div className='post-grid post-grid--blog'>
               {pagePosts.map((post, index) => (
-                <article className={`post-card ${index === 0 ? 'post-card--featured' : ''}`} key={post.slug} data-reveal style={{ '--delay': `${index * 70}ms` }}>
+                <article className={`post-card ${index === 0 ? 'post-card--featured' : ''}`} key={`${category}-${post.slug}`} style={{ '--delay': `${index * 60}ms` }}>
                   <Link to={`/blog/${post.slug}`} className='post-card-visual' aria-label={post.title}>
                     <SceneArt variant={post.art} tone={post.tone} />
                     <span className='post-category'>{post.category}</span>
@@ -81,10 +81,10 @@ export default function BlogPage() {
               ))}
             </div>
           ) : (
-            <div className='blog-empty' data-reveal>
+            <div className='blog-empty'>
               <span><Icon name='search' size={34} /></span>
-              <h2>No lorem ipsum articles found</h2>
-              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Try another search or category.</p>
+              <h2>No articles found</h2>
+              <p>Try another search term or select a different category.</p>
               <button type='button' className='btn btn-primary' onClick={() => { setQuery(''); setCategory('All'); setPage(1) }}>View All Insights</button>
             </div>
           )}

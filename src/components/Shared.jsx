@@ -20,10 +20,25 @@ export function RevealObserver({ pathname }) {
           }
         })
       },
-      { threshold: 0.08, rootMargin: '0px 0px -40px' },
+      { threshold: 0, rootMargin: '0px 0px -20px' },
     )
     items.forEach((item) => observer.observe(item))
-    return () => observer.disconnect()
+
+    const mutationObserver = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        mutation.addedNodes.forEach((node) => {
+          if (node.nodeType !== 1) return
+          if (node.matches('[data-reveal]:not(.is-visible)')) observer.observe(node)
+          node.querySelectorAll('[data-reveal]:not(.is-visible)').forEach((child) => observer.observe(child))
+        })
+      })
+    })
+    mutationObserver.observe(document.body, { childList: true, subtree: true })
+
+    return () => {
+      observer.disconnect()
+      mutationObserver.disconnect()
+    }
   }, [pathname])
 
   return null

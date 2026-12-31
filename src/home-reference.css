@@ -941,6 +941,11 @@ body.menu-open .home-ref-header {
   gap: 32px;
 }
 
+.home-ref-blog-grid--single {
+  grid-template-columns: minmax(0, 560px);
+  justify-content: center;
+}
+
 .home-ref-blog-card {
   padding: 8px;
   overflow: hidden;
@@ -1797,10 +1802,13 @@ body.menu-open .home-ref-header {
 
 .home-ref-certificates { background: #ffffff; }
 .home-ref-cert-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.home-ref-cert-grid--single { grid-template-columns: minmax(0, 620px); justify-content: center; }
 .home-ref-cert-card { padding: 20px; border: 1px solid var(--home-line); border-radius: 18px; background: #ffffff; box-shadow: var(--shadow-xs); }
 .home-ref-cert-card.is-placeholder { border-style: dashed; box-shadow: none; }
-.home-ref-cert-preview { position: relative; display: grid; height: 160px; margin-bottom: 20px; overflow: hidden; border-radius: 12px; background: var(--blue-50); color: var(--blue-500); place-items: center; }
-.home-ref-cert-preview img { width: 100%; height: 100%; object-fit: cover; }
+.home-ref-cert-preview { position: relative; display: grid; height: 160px; margin-bottom: 20px; overflow: hidden; border: 1px solid var(--home-line); border-radius: 12px; background: var(--blue-50); color: var(--blue-500); place-items: center; }
+.home-ref-cert-grid--single .home-ref-cert-preview { height: 420px; background: #ffffff; }
+.home-ref-cert-preview img { width: 100%; height: 100%; object-fit: contain; background: #ffffff; }
+.home-ref-cert-preview iframe { width: 100%; height: 100%; border: 0; background: #ffffff; display: block; }
 .home-ref-cert-preview > span { position: absolute; top: 10px; right: 12px; color: var(--blue-300); font-size: 13px; font-weight: 800; }
 .home-ref-cert-card h3 { margin-bottom: 8px; font-size: 18px; line-height: 1.35; }
 .home-ref-cert-card p { min-height: 42px; margin-bottom: 14px; font-size: 13px; }

@@ -301,13 +301,23 @@ export default function HomePage() {
             <h2 className='home-ref-section-title'>Certificates &amp; Licences</h2>
             <p>Official certificates and licences held by Deneo Liontari Consult Ltd, with supporting documents available for viewing.</p>
           </div>
-          <div className='home-ref-cert-grid'>
+          <div className={`home-ref-cert-grid ${certificatesLicenses.length === 1 ? 'home-ref-cert-grid--single' : ''}`}>
             {certificatesLicenses.map((item, index) => {
               const documentUrl = item.file || item.image
               return (
                 <article className={`home-ref-cert-card ${documentUrl ? '' : 'is-placeholder'}`} key={`cert-${index + 1}`} data-reveal data-home-motion='up' style={{ '--reveal-delay': `${index * 80}ms` }}>
                   <div className='home-ref-cert-preview'>
-                    {item.image ? <img src={item.image} alt={item.title || `Certificate ${index + 1}`} /> : <Icon name='document' size={38} />}
+                    {item.image ? (
+                      <img src={item.image} alt={item.title || `Certificate ${index + 1}`} />
+                    ) : item.file && item.file.toLowerCase().endsWith('.pdf') ? (
+                      <iframe
+                        src={`${item.file}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
+                        title={item.title || `Certificate ${index + 1}`}
+                        loading='lazy'
+                      />
+                    ) : (
+                      <Icon name='document' size={38} />
+                    )}
                     <span>{String(index + 1).padStart(2, '0')}</span>
                   </div>
                   <h3>{item.title || `Certificate / Licence ${String(index + 1).padStart(2, '0')}`}</h3>
@@ -332,7 +342,7 @@ export default function HomePage() {
             <p>Updates, guidance, and practical insights on international admissions, professional training, and global careers.</p>
           </div>
 
-          <div className='home-ref-blog-grid'>
+          <div className={`home-ref-blog-grid ${featuredPosts.length === 1 ? 'home-ref-blog-grid--single' : ''}`}>
             {featuredPosts.map((post, index) => (
               <article
                 className='home-ref-blog-card'

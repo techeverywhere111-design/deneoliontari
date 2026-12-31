@@ -85,8 +85,10 @@ export const studentStories = [
 
 // Add official document titles, issuers, preview images, and public PDF URLs when supplied.
 export const certificatesLicenses = [
-  { title: '', issuer: '', image: '', file: '' },
-  { title: '', issuer: '', image: '', file: '' },
-  { title: '', issuer: '', image: '', file: '' },
-  { title: '', issuer: '', image: '', file: '' },
+  {
+    title: 'UK Knowledge Agent and Counsellor Training',
+    issuer: 'British Council — Awarded to Chiedozie Nwagu (Agent). Valid until 29/12/2028.',
+    image: '',
+    file: '/certs/Cert_126355_140632_1_261231_160112.pdf',
+  },
 ]
